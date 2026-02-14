@@ -5,9 +5,6 @@ import BankStatementModel from '../../models/bank-statement.model';
 import BankTransactionModel from '../../models/bank-transaction.model';
 import JournalEntryModel from '../../models/journal-entry.model';
 
-// ======================================================
-// SANDBOX TYPES (Fix TS errors cleanly)
-// ======================================================
 
 type JournalTransaction = {
   amount: number;
@@ -27,9 +24,8 @@ type JournalEntryLean = {
 
 class BankReconciliationServices {
 
-  // ======================================================
-  // SIMPLE CSV PARSER (sandbox safe)
-  // ======================================================
+  // SIMPLE CSV PARSER 
+
 
   private static parseCSV(csvText: string): Record<string, string>[] {
     const lines = csvText
@@ -57,9 +53,7 @@ class BankReconciliationServices {
     return rows;
   }
 
-  // ======================================================
   // 7.1 UPLOAD BANK STATEMENT
-  // ======================================================
 
   static async uploadBankStatement(
     payload: any,
@@ -129,9 +123,7 @@ class BankReconciliationServices {
     };
   }
 
-  // ======================================================
   // 7.2 LIST TRANSACTIONS
-  // ======================================================
 
   static async listBankTransactions(options: any) {
     const {
@@ -171,105 +163,10 @@ class BankReconciliationServices {
     };
   }
 
-  // ======================================================
+
   // 7.3 RECONCILIATION SUGGESTIONS ENGINE
-  // ======================================================
 
- /* /////DEBUG CODE FOR TESTING SUGGESTION LOGIC — UNCOMMENT TO USE/////
- 
- static async getReconciliationSuggestions(
-  transactionId: string,
-  organizationId: string
-) {
-  console.log("\n========== SUGGESTION DEBUG START ==========");
 
-  // 🔎 STEP 1 — Find bank transaction
-  const transaction = await BankTransactionModel.findOne({
-    _id: transactionId,
-    organizationId,
-  }).lean();
-
-  console.log("👉 INPUT transactionId:", transactionId);
-  console.log("👉 INPUT organizationId:", organizationId);
-  console.log("👉 FOUND TRANSACTION:", transaction);
-
-  if (!transaction) {
-    console.log("❌ No bank transaction found");
-    return [];
-  }
-
-  // 🔎 STEP 2 — Date window
-  const start = new Date(transaction.date);
-  start.setDate(start.getDate() - 20);
-
-  const end = new Date(transaction.date);
-  end.setDate(end.getDate() + 20);
-
-  console.log("👉 DATE WINDOW:", start, "→", end);
-
-  // 🔎 STEP 3 — Fetch journal entries
-  console.log(
-  "👉 USING COLLECTION:",
-  JournalEntryModel.collection.name
-);
-
-console.log(
-  "👉 USING DB:",
-  JournalEntryModel.db.name
-);
-
-  const journalEntriesRaw = await JournalEntryModel.find({
-    organizationId,
-    date: { $gte: start, $lte: end },
-    status: "posted",
-  }).lean();
-
-  console.log("👉 JOURNAL COUNT:", journalEntriesRaw.length);
-
-  const journalEntries =
-    journalEntriesRaw as unknown as JournalEntryLean[];
-
-  const suggestions: any[] = [];
-
-  
-  // 🔎 STEP 4 — Loop entries
-  for (const entry of journalEntries) {
-    console.log("👉 CHECKING ENTRY:", entry.name, entry.date);
-
-    for (const tx of entry.transactions) {
-      console.log("   ↳ TX:", tx.type, tx.amount);
-
-      if (tx.type !== "debit") continue;
-
-      const diff = Math.abs(tx.amount - transaction.amount);
-
-      console.log(
-        "      ✔ debit match candidate, diff =",
-        diff,
-        "bank amount:",
-        transaction.amount,
-        "journal amount:",
-        tx.amount
-      );
-
-      if (diff <= 1) {
-        suggestions.push({
-          journalEntryId: entry._id,
-          name: entry.name,
-          amount: tx.amount,
-          score: 100 - diff,
-        });
-      }
-    }
-  }
-
-  console.log("✅ FINAL SUGGESTIONS:", suggestions);
-  console.log("========== SUGGESTION DEBUG END ==========\n");
-
-  return suggestions;
-}*/
-
-  // ORIGINAL CODE
   static async getReconciliationSuggestions(
     transactionId: string,
     organizationId: string
@@ -318,9 +215,7 @@ const journalEntries = journalEntriesRaw as unknown as JournalEntryLean[];
     return suggestions;
   }
 
-  // ======================================================
   // MATCH TRANSACTION
-  // ======================================================
 
   static async matchBankTransaction(
     transactionId: string,
@@ -344,9 +239,7 @@ const journalEntries = journalEntriesRaw as unknown as JournalEntryLean[];
     return tx;
   }
 
-  // ======================================================
   // IGNORE / UNIGNORE
-  // ======================================================
 
   static async ignoreBankTransaction(
     transactionId: string,

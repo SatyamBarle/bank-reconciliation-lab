@@ -3,9 +3,6 @@ import BankReconciliationServices from './bank-reconciliation.services';
 
 class BankReconciliationHandler {
 
-  // ======================================================
-  // DEV CONTEXT (SANDBOX ONLY)
-  // ======================================================
 
   private static getDevContext() {
     return {
@@ -16,18 +13,14 @@ class BankReconciliationHandler {
     };
   }
 
-  // ======================================================
   // SMALL HELPER → FIXES string | string[] ISSUE
-  // ======================================================
 
   private static q(val: any): string | undefined {
     if (!val) return undefined;
     return Array.isArray(val) ? val[0] : val;
   }
 
-  // ======================================================
   // UPLOAD
-  // ======================================================
 
   static async uploadBankStatement(req: Request, res: Response) {
     try {
@@ -58,9 +51,7 @@ class BankReconciliationHandler {
     }
   }
 
-  // ======================================================
   // LIST TRANSACTIONS
-  // ======================================================
 
   static async listBankTransactions(req: Request, res: Response) {
     try {
@@ -112,9 +103,7 @@ class BankReconciliationHandler {
     }
   }
 
-  // ======================================================
   // SUGGESTIONS
-  // ======================================================
 
   static async getReconciliationSuggestions(req: Request, res: Response) {
     try {
@@ -146,9 +135,7 @@ class BankReconciliationHandler {
     }
   }
 
-  // ======================================================
   // MATCH
-  // ======================================================
 
   static async matchBankTransaction(req: Request, res: Response) {
     try {
@@ -182,9 +169,7 @@ class BankReconciliationHandler {
     }
   }
 
-  // ======================================================
   // IGNORE / UNIGNORE
-  // ======================================================
 
   static async ignoreBankTransaction(req: Request, res: Response) {
     try {
